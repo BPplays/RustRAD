@@ -1,0 +1,21 @@
+[package]
+name = "ra-protocol"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = ["socket-transport"]
+socket-transport = ["dep:socket2", "dep:netdev"]
+
+[dependencies]
+ipnet = { version = "2.12.2", features = ["ser_as_str", "serde"] }
+pnet_packet = "0.35.0"
+tokio = { version = "1.53.3", features = ["full"] }
+tracing = { version = "0.1.44", features = ["async-await", "log"] }
+tracing-appender = "0.2.5"
+tracing-subscriber = { version = "0.3.23", features = ["time", "tracing", "tracing-serde", "serde", "local-time", "chrono", "env-filter"] }
+socket2 = { version = "0.6", features = ["all"], optional = true }
+netdev = { version = "0.46", default-features = false, optional = true }
+
+[dev-dependencies]
+
